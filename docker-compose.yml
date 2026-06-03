@@ -1,0 +1,29 @@
+services:
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "${HOST_PORT_MINIO:-9000}:9000"          # S3 API
+      - "${HOST_PORT_MINIO_CONSOLE:-9001}:9001"  # Web UI (http://localhost:9001)
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - shared-infra
+
+# ── Shared Docker network ────────────────────────────────────────────────────
+# Must be created once before first `docker compose up`:
+#   docker network create shared-infra
+# All projects that need to reach MinIO should declare this network as external.
+networks:
+  shared-infra:
+    external: true
+    name: shared-infra

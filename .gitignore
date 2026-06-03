@@ -1,0 +1,5 @@
+# MinIO data — never commit binary object storage to git
+data/
+
+# Local environment file with real credentials
+.env
