@@ -1,11 +1,7 @@
-.PHONY: network up down ps logs
-
-## network: create the shared Docker network (run once, ever)
-network:
-	docker network create shared-infra 2>/dev/null || true
+.PHONY: up down ps logs
 
 ## up: create network if needed, then start MinIO
-up: network
+up:
 	mkdir -p data
 	docker compose up -d
 

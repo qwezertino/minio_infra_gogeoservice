@@ -16,14 +16,5 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-    networks:
-      - shared-infra
-
-# ── Shared Docker network ────────────────────────────────────────────────────
-# Must be created once before first `docker compose up`:
-#   docker network create shared-infra
-# All projects that need to reach MinIO should declare this network as external.
-networks:
-  shared-infra:
-    external: true
-    name: shared-infra
+    labels:
+      logging.service: "minio"
