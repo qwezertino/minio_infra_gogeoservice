@@ -19,8 +19,8 @@ services:
     labels:
       logging.service: "minio"
     networks:
-      - shared-net
+      - ndvi-go-net
 
 networks:
-  shared-net:
+  ndvi-go-net:
     external: true
